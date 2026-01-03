@@ -1,0 +1,59 @@
+package main
+
+import (
+	"bufio"
+	"encoding/base64"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
+func Base64EnCode(contest string) string {
+	if contest == "" {
+		fmt.Println("输出结果不能为空")
+		return ""
+	}
+	return base64.StdEncoding.EncodeToString([]byte(contest))
+}
+func Base64Decode(contest string) string {
+	if contest == "" {
+		fmt.Println("输出结果不能为空")
+		return ""
+	}
+	date, _ := base64.StdEncoding.DecodeString(contest)
+	return string(date)
+}
+
+func main() {
+	for {
+		fmt.Println("请选择操纵")
+		fmt.Println("1.base64编码")
+		fmt.Println("2.base64解码")
+		fmt.Println("3.退出操作")
+		reader := bufio.NewReader(os.Stdin)
+		input, _ := reader.ReadString('\n')
+		input = strings.TrimSpace(input)
+		num, err := strconv.Atoi(input)
+		if err != nil {
+			fmt.Println("输入错误,请重新输入")
+			continue
+		}
+		if num == 3 {
+			fmt.Println("程序已退出")
+			break
+		}
+		fmt.Println("请输入转变内容")
+		scanner := bufio.NewScanner(os.Stdin)
+		scanner.Scan()
+		contest := scanner.Text()
+		switch num {
+		case 1:
+			fmt.Println(Base64EnCode(contest))
+		case 2:
+			fmt.Println(Base64EnCode(contest))
+		default:
+			fmt.Println("输入错误，请输入1,2,3中的内容")
+		}
+	}
+}
